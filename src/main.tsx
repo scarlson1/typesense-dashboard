@@ -16,6 +16,7 @@ import ReactDOM from 'react-dom/client';
 import { ErrorBoundary, type FallbackProps } from 'react-error-boundary';
 import { routeTree } from './routeTree.gen';
 import { queryClient } from './utils';
+import { installLegacyHashRedirect } from './utils/legacyHashPrefix';
 import { typesenseStore } from './utils/typesenseStore';
 
 // Keys whose *values* are secrets, regardless of where they appear.
@@ -111,20 +112,16 @@ window.addEventListener('unhandledrejection', (event) => {
   reloadOnceForStaleChunk(event.reason);
 });
 
-const hashHistory = createHashHistory();
+// No router basepath: hash routing only reads the fragment, so the host's
+// subpath (GitHub Pages' '/typesense-dashboard') is handled by Vite's `base`
+// alone. Older builds put it inside the hash too; redirect those links. Must
+// run before createHashHistory so it rewrites the URL first.
+installLegacyHashRedirect(import.meta.env.BASE_URL);
 
-// Derive the router basepath from the Vite base so it stays in sync across hosts
-// (GitHub Pages -> '/typesense-dashboard', root-domain hosts -> '/'). Web hosts
-// use an absolute base; Electron uses a relative one ('./') for file:// loading,
-// which has no meaningful URL prefix, so collapse it to '/'.
-const rawBase = import.meta.env.BASE_URL;
-const basepath = rawBase.startsWith('/')
-  ? rawBase.replace(/\/$/, '') || '/'
-  : '/';
+const hashHistory = createHashHistory();
 
 const router = createRouter({
   routeTree,
-  basepath,
   scrollRestoration: true,
   defaultPreload: 'intent',
   history: hashHistory,
