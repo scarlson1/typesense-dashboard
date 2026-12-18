@@ -10,7 +10,7 @@ import {
 import { collectionQueryKeys } from '@/constants';
 import { useTypesenseClient } from '@/hooks';
 import { designTokens } from '@/theme/themePrimitives';
-import { formatBytes } from '@/utils';
+import { formatBytes, retrieveCollections } from '@/utils';
 import {
   AddRounded,
   DownloadRounded,
@@ -24,7 +24,7 @@ import {
   useMediaQuery,
   type Theme,
 } from '@mui/material';
-import { captureException } from '@sentry/react';
+import { captureReactException } from '@sentry/react';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import {
   createFileRoute,
@@ -47,7 +47,7 @@ function CollectionsComponent() {
     <Stack sx={{ minWidth: 0 }}>
       <ErrorBoundary
         FallbackComponent={ErrorFallback}
-        onError={(err: unknown) => captureException(err)}
+        onError={captureReactException}
       >
         <Suspense fallback={<CollectionsHeader count={0} />}>
           <CollectionsHeaderConnected />
@@ -66,7 +66,7 @@ function CollectionsComponent() {
         {mobile ? (
           <ErrorBoundary
             FallbackComponent={ErrorFallback}
-            onError={(err: unknown) => captureException(err)}
+            onError={captureReactException}
           >
             <Suspense fallback={null}>
               <MobileCollectionList />
@@ -76,7 +76,7 @@ function CollectionsComponent() {
           <>
             <ErrorBoundary
               FallbackComponent={ErrorFallback}
-              onError={(err: unknown) => captureException(err)}
+              onError={captureReactException}
             >
               <Suspense fallback={<StatStripFallback />}>
                 <StatStrip />
@@ -93,7 +93,7 @@ function CollectionsComponent() {
             >
               <ErrorBoundary
                 FallbackComponent={ErrorFallback}
-                onError={(err: unknown) => captureException(err)}
+                onError={captureReactException}
               >
                 <Suspense fallback={<CollectionsTableFallback />}>
                   <CollectionsTable />
@@ -111,7 +111,7 @@ function CollectionsHeaderConnected() {
   const [client, clientId] = useTypesenseClient();
   const { data: collections } = useSuspenseQuery({
     queryKey: [clientId, 'collections', 'list'],
-    queryFn: () => client.collections().retrieve(),
+    queryFn: () => retrieveCollections(client),
   });
   return <CollectionsHeader count={collections.length} />;
 }
@@ -198,7 +198,7 @@ function StatStrip() {
   const [client, clientId] = useTypesenseClient();
   const { data: collections } = useSuspenseQuery({
     queryKey: [clientId, 'collections', 'list'],
-    queryFn: () => client.collections().retrieve(),
+    queryFn: () => retrieveCollections(client),
   });
   const { data: metrics } = useSuspenseQuery({
     queryKey: [clientId, 'server', 'metrics'],
@@ -261,7 +261,7 @@ function MobileCollectionList() {
   const navigate = useNavigate();
   const { data: collections } = useQuery({
     queryKey: collectionQueryKeys.list(clusterId, {}),
-    queryFn: () => client.collections().retrieve(),
+    queryFn: () => retrieveCollections(client),
   });
 
   if (!collections?.length) return null;

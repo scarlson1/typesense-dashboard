@@ -20,7 +20,7 @@ import {
 } from '@/hooks';
 import { useTypesenseVersion } from '@/hooks/useTypesenseVersion';
 import { designTokens } from '@/theme/themePrimitives';
-import { queryClient } from '@/utils';
+import { queryClient, retrieveCollections } from '@/utils';
 import { DataObjectRounded, DeleteOutlineRounded } from '@mui/icons-material';
 import {
   Box,
@@ -36,7 +36,7 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import { captureException } from '@sentry/react';
+import { captureReactException } from '@sentry/react';
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
 import { lazy, Suspense, useCallback } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -343,7 +343,7 @@ export function AnalyticsRulesList() {
       <Box sx={{ width: { xs: '100%', lg: 300 }, flexShrink: 0 }}>
         <ErrorBoundary
           FallbackComponent={ErrorFallback}
-          onError={(err: unknown) => captureException(err)}
+          onError={captureReactException}
         >
           <Suspense>
             <NewRulePanel />
@@ -369,7 +369,7 @@ function NewRulePanelV29() {
   const { data: collectionNames } = useSuspenseQuery({
     queryKey: collectionQueryKeys.names(clusterId, { withAlias: true }),
     queryFn: async () => {
-      const collections = await client.collections().retrieve();
+      const collections = await retrieveCollections(client);
       const aliasRes = await client.aliases().retrieve();
       return [
         ...aliasRes.aliases.map((a: { name: string }) => a.name),
@@ -519,7 +519,7 @@ function NewRulePanelV30() {
   const { data: collectionNames } = useSuspenseQuery({
     queryKey: collectionQueryKeys.names(clusterId, { withAlias: true }),
     queryFn: async () => {
-      const collections = await client.collections().retrieve();
+      const collections = await retrieveCollections(client);
       const aliasRes = await client.aliases().retrieve();
       return [
         ...aliasRes.aliases.map((a: { name: string }) => a.name),

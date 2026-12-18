@@ -5,7 +5,7 @@ import {
   type AnalyticsRuleCreateValues,
 } from '@/constants';
 import { useAppForm, useAsyncToast, useTypesenseClient } from '@/hooks';
-import { queryClient } from '@/utils';
+import { queryClient, retrieveCollections } from '@/utils';
 import { Box } from '@mui/material';
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
 import type { AnalyticsRuleCreateSchemaV1 } from 'typesense';
@@ -100,7 +100,7 @@ function AnalyticsRuleFormComponent({
   const { data: collectionNames } = useSuspenseQuery({
     queryKey: collectionQueryKeys.names(clusterId, { withAlias: true }),
     queryFn: async () => {
-      const collections = await client.collections().retrieve();
+      const collections = await retrieveCollections(client);
       const aliasRes = await client.aliases().retrieve();
 
       const collectionNames = collections?.map((c: { name: string }) => c.name);

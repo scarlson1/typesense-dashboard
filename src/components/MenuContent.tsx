@@ -1,4 +1,5 @@
 import { collectionQueryKeys } from '@/constants';
+import { retrieveCollections } from '@/utils';
 import { usePrevious, useTypesenseClient } from '@/hooks';
 import { useTypesenseVersion } from '@/hooks/useTypesenseVersion';
 import {
@@ -128,7 +129,7 @@ export function MenuContent() {
 
   const { data: collections } = useSuspenseQuery({
     queryKey: collectionQueryKeys.all(clusterId),
-    queryFn: () => typesense.collections().retrieve(),
+    queryFn: () => retrieveCollections(typesense),
   });
 
   const getParamCollectionId = useCallback(() => {

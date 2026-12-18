@@ -6,7 +6,7 @@ import { collectionQueryKeys } from '@/constants';
 import { usePrevious, useTypesenseClient } from '@/hooks';
 import { useTypesenseVersion } from '@/hooks/useTypesenseVersion';
 import { designTokens } from '@/theme/themePrimitives';
-import { typesenseStore } from '@/utils';
+import { retrieveCollections, typesenseStore } from '@/utils';
 import {
   AddRounded,
   AutoAwesomeRounded,
@@ -38,7 +38,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import { captureException } from '@sentry/react';
+import { captureReactException } from '@sentry/react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import type { LinkComponent } from '@tanstack/react-router';
 import {
@@ -195,7 +195,7 @@ export function Sidebar() {
 
   const { data: collections } = useSuspenseQuery({
     queryKey: collectionQueryKeys.all(clusterId),
-    queryFn: () => typesense.collections().retrieve(),
+    queryFn: () => retrieveCollections(typesense),
   });
 
   const getParamCollectionId = useCallback(() => {
@@ -651,7 +651,7 @@ export function SidebarBoundary() {
   return (
     <ErrorBoundary
       FallbackComponent={ErrorFallback}
-      onError={(err: unknown) => captureException(err)}
+      onError={captureReactException}
     >
       <Sidebar />
     </ErrorBoundary>

@@ -4,6 +4,7 @@ import {
   primaryButtonSx,
   smallButtonSx,
 } from '@/components/redesign';
+import { retrieveCollections } from '@/utils';
 import { ConversationHistoryDrawer } from '@/components/ConversationHistoryDrawer';
 import { collectionQueryKeys } from '@/constants';
 import {
@@ -198,7 +199,7 @@ function RouteComponent() {
 
   const { data: collections } = useSuspenseQuery({
     queryKey: collectionQueryKeys.all(clusterId),
-    queryFn: () => client.collections().retrieve(),
+    queryFn: () => retrieveCollections(client),
   });
   const historyOk =
     !selectedModel?.history_collection ||

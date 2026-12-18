@@ -17,7 +17,7 @@ import {
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard';
 import { designTokens } from '@/theme/themePrimitives';
 import type { TypesenseFieldType } from '@/types';
-import { typesenseStore } from '@/utils';
+import { parseJsonDocuments, typesenseStore } from '@/utils';
 import type { OnMount } from '@monaco-editor/react';
 import {
   CheckRounded,
@@ -267,7 +267,12 @@ function NewDocumentEditor() {
       return toast.warn('Invalid JSON', { id: 'monaco-validation' });
     if (!val) return toast.warn('value required');
 
-    const formatted = toJsonLinesString(JSON.parse(val));
+    // Monaco's markers are debounced, so they can lag the latest edit.
+    const result = parseJsonDocuments(val);
+    if (!result.ok)
+      return toast.warn(result.error, { id: 'monaco-validation' });
+
+    const formatted = toJsonLinesString(result.value);
 
     const parsedBatchSize = Number.parseInt(batchSize, 10);
 
