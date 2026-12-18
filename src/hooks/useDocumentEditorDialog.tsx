@@ -11,6 +11,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { parseJsonDocument } from '@/utils/parseJsonDocuments';
 import { useAsyncToast } from './useAsyncToast';
 import { useDialog } from './useDialog';
 import { useUpdateDocument } from './useUpdateDocument';
@@ -63,18 +64,19 @@ export const useDocumentEditorDialog = (
       collectionId: string;
       docId: string;
     }) => {
-      if (markers.length) {
-        toast.warn('Invalid JSON', { id: 'monaco-validation' });
-        return;
-      }
-
       const value = editorRef.current?.getValue();
       if (!value) return;
 
-      const updates = JSON.parse(value);
-      mutation.mutate({ collectionId, docId, updates });
+      // Parse instead of trusting `markers`: this callback is captured by the
+      // dialog's onSubmit when it opens, so `markers` here is stale.
+      const result = parseJsonDocument(value);
+      if (!result.ok) {
+        toast.warn(result.error, { id: 'monaco-validation' });
+        return;
+      }
+      mutation.mutate({ collectionId, docId, updates: result.value });
     },
-    [mutation.mutate],
+    [mutation.mutate, toast],
   );
 
   return useCallback(

@@ -4,6 +4,7 @@ export * from './presetCollection';
 export * from './searchModeParams';
 export * from './mapboxStore';
 export * from './buildCollectionFields';
+export * from './parseJsonDocuments';
 export * from './queryClient';
 export * from './retrieveCollections';
 export * from './typesenseStore';
