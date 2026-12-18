@@ -5,7 +5,7 @@ import { Badge, PageHeader, smallButtonSx } from '@/components/redesign';
 import { aliasQueryKeys, collectionQueryKeys } from '@/constants';
 import { useAppForm, useAsyncToast, useTypesenseClient } from '@/hooks';
 import { designTokens } from '@/theme/themePrimitives';
-import { queryClient } from '@/utils';
+import { queryClient, retrieveCollections } from '@/utils';
 import { LinkRounded, OpenInNewRounded } from '@mui/icons-material';
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { captureReactException } from '@sentry/react';
@@ -285,7 +285,7 @@ function AddAlias() {
   const { data: collections } = useSuspenseQuery({
     queryKey: collectionQueryKeys.names(clusterId),
     queryFn: async () => {
-      const collectionSchemas = await client.collections().retrieve();
+      const collectionSchemas = await retrieveCollections(client);
       return collectionSchemas.map((c) => c.name);
     },
   });

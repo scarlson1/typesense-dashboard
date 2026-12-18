@@ -5,7 +5,7 @@ import {
 } from '@/constants';
 import { useAppForm, useAsyncToast, useTypesenseClient } from '@/hooks';
 import { designTokens } from '@/theme/themePrimitives';
-import { queryClient } from '@/utils';
+import { queryClient, retrieveCurationSets } from '@/utils';
 import {
   AutoFixHighRounded,
   MoreHorizRounded,
@@ -28,7 +28,7 @@ export const CurationListV30 = () => {
   const [client, clusterId] = useTypesenseClient();
   const { data } = useSuspenseQuery({
     queryKey: collectionQueryKeys.curationSets(clusterId),
-    queryFn: () => client.curationSets().retrieve(),
+    queryFn: () => retrieveCurationSets(client),
   });
 
   // Track editing by { setName, itemId } pair — items are scoped to a set in v30

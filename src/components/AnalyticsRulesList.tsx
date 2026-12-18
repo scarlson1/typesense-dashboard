@@ -20,7 +20,7 @@ import {
 } from '@/hooks';
 import { useTypesenseVersion } from '@/hooks/useTypesenseVersion';
 import { designTokens } from '@/theme/themePrimitives';
-import { queryClient } from '@/utils';
+import { queryClient, retrieveCollections } from '@/utils';
 import { DataObjectRounded, DeleteOutlineRounded } from '@mui/icons-material';
 import {
   Box,
@@ -369,7 +369,7 @@ function NewRulePanelV29() {
   const { data: collectionNames } = useSuspenseQuery({
     queryKey: collectionQueryKeys.names(clusterId, { withAlias: true }),
     queryFn: async () => {
-      const collections = await client.collections().retrieve();
+      const collections = await retrieveCollections(client);
       const aliasRes = await client.aliases().retrieve();
       return [
         ...aliasRes.aliases.map((a: { name: string }) => a.name),
@@ -519,7 +519,7 @@ function NewRulePanelV30() {
   const { data: collectionNames } = useSuspenseQuery({
     queryKey: collectionQueryKeys.names(clusterId, { withAlias: true }),
     queryFn: async () => {
-      const collections = await client.collections().retrieve();
+      const collections = await retrieveCollections(client);
       const aliasRes = await client.aliases().retrieve();
       return [
         ...aliasRes.aliases.map((a: { name: string }) => a.name),

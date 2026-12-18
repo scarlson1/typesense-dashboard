@@ -10,6 +10,7 @@ import {
 import { collectionQueryKeys } from '@/constants';
 import { useAppForm, useTypesenseClient, useUpsertSynonymItem } from '@/hooks';
 import { designTokens } from '@/theme/themePrimitives';
+import { retrieveSynonymSets } from '@/utils';
 import { DownloadRounded, OpenInNewRounded } from '@mui/icons-material';
 import { Box, Button, Stack } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
@@ -93,7 +94,7 @@ function AddSynonym({ editingSynonym, onCancel }: AddSynonymProps) {
 
   const { data: sets } = useQuery({
     queryKey: collectionQueryKeys.synonymSets(clusterId),
-    queryFn: () => client.synonymSets().retrieve(),
+    queryFn: () => retrieveSynonymSets(client),
   });
   const setNames = useMemo(() => sets?.map((s) => s.name) ?? [], [sets]);
 

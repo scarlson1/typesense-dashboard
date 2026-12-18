@@ -4,7 +4,11 @@ import { collectionFormOpts, collectionQueryKeys, NEW_EMPTY_FIELD } from '@/cons
 import { useTypesenseClient, withForm } from '@/hooks';
 import { designTokens } from '@/theme/themePrimitives';
 import { typesenseFieldType } from '@/types';
-import { buildVectorConfigState, VECTOR_TYPE } from '@/utils';
+import {
+  buildVectorConfigState,
+  retrieveCollections,
+  VECTOR_TYPE,
+} from '@/utils';
 import {
   AddRounded,
   AutoFixHighRounded,
@@ -50,7 +54,7 @@ const ReferenceCollections = ({
   // Existing collections + their fields feed the reference (JOIN) pickers.
   const { data } = useQuery({
     queryKey: collectionQueryKeys.list(clusterId, {}),
-    queryFn: () => client.collections().retrieve(),
+    queryFn: () => retrieveCollections(client),
     staleTime: 1000 * 60,
   });
   return <>{children(data)}</>;

@@ -5,6 +5,7 @@ export * from './searchModeParams';
 export * from './mapboxStore';
 export * from './buildCollectionFields';
 export * from './queryClient';
+export * from './retrieveCollections';
 export * from './typesenseStore';
 export * from './uiStore';
 export * from './vectorFieldConfig';

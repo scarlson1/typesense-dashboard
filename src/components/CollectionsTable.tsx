@@ -3,6 +3,7 @@ import {
   collectionQueryKeys,
   DEFAULT_MONACO_OPTIONS,
 } from '@/constants';
+import { retrieveCollections } from '@/utils';
 import {
   useCollectionEditorDialog,
   useDeleteCollection,
@@ -52,7 +53,7 @@ export function CollectionsTable() {
 
   const { data: collections } = useSuspenseQuery({
     queryKey: collectionQueryKeys.list(clusterId, {}),
-    queryFn: () => client.collections().retrieve(),
+    queryFn: () => retrieveCollections(client),
   });
 
   const { data: aliases } = useQuery({

@@ -1,4 +1,5 @@
 import { FormField, primaryButtonSx } from '@/components/redesign';
+import { retrieveCollections } from '@/utils';
 import { collectionQueryKeys } from '@/constants';
 import {
   dividerPaperSx as autocompletePaperSx,
@@ -85,7 +86,7 @@ const NewApiKeyForm = ({
 
   const { data: collections } = useQuery({
     queryKey: collectionQueryKeys.all(clusterId),
-    queryFn: () => client.collections().retrieve(),
+    queryFn: () => retrieveCollections(client),
   });
 
   const collectionOptions = useMemo<string[]>(

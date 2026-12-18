@@ -1,4 +1,5 @@
 import { smallButtonSx } from '@/components/redesign';
+import { retrieveCollections } from '@/utils';
 import {
   collectionQueryKeys,
   isConversationHistoryCollection,
@@ -26,7 +27,7 @@ export function HistoryCollectionField({
   const [client, clusterId] = useTypesenseClient();
   const { data: collections } = useQuery({
     queryKey: collectionQueryKeys.all(clusterId),
-    queryFn: () => client.collections().retrieve(),
+    queryFn: () => retrieveCollections(client),
   });
 
   const validNames = useMemo(

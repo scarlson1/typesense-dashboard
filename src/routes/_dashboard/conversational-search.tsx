@@ -5,6 +5,7 @@ import {
   primaryButtonSx,
   smallButtonSx,
 } from '@/components/redesign';
+import { retrieveCollections } from '@/utils';
 import {
   collectionQueryKeys,
   isConversationHistoryCollection,
@@ -162,7 +163,7 @@ function RouteComponent() {
   const { data: convModels } = useConversationModels();
   const { data: collections } = useQuery({
     queryKey: collectionQueryKeys.all(clusterId),
-    queryFn: () => client.collections().retrieve(),
+    queryFn: () => retrieveCollections(client),
   });
 
   const [modelId, setModelId] = useState('');

@@ -8,7 +8,7 @@ import {
 } from '@/components/redesign';
 import { useTypesenseClient } from '@/hooks';
 import { designTokens } from '@/theme/themePrimitives';
-import { formatBytes } from '@/utils';
+import { formatBytes, retrieveCollections } from '@/utils';
 import {
   AddRounded,
   AutoFixHighRounded,
@@ -215,7 +215,7 @@ function HomeSubtitle() {
   const [client, clientId] = useTypesenseClient();
   const { data: collections } = useQuery({
     queryKey: [clientId, 'collections', 'list'],
-    queryFn: () => client.collections().retrieve(),
+    queryFn: () => retrieveCollections(client),
     staleTime: 1000 * 60,
     retry: false,
   });
@@ -275,7 +275,7 @@ function MetricStrip() {
   });
   const { data: collections } = useSuspenseQuery({
     queryKey: [clientId, 'collections', 'list'],
-    queryFn: () => client.collections().retrieve(),
+    queryFn: () => retrieveCollections(client),
     staleTime: 1000 * 60,
   });
 

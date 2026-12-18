@@ -1,6 +1,7 @@
 import { collectionQueryKeys } from '@/constants';
 import { useDeleteSynonymItem, useTypesenseClient } from '@/hooks';
 import { designTokens } from '@/theme/themePrimitives';
+import { retrieveSynonymSets } from '@/utils';
 import { DeleteRounded, EditRounded, SearchRounded, SwapHorizRounded, TrendingFlatRounded } from '@mui/icons-material';
 import { Box, IconButton, MenuItem, Select, Tooltip, Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
@@ -125,7 +126,7 @@ export const SynonymsGridV30 = ({ onEdit }: SynonymsGridV30Props) => {
 
   const { data, isLoading, isError, error } = useQuery({
     queryKey: collectionQueryKeys.synonymSets(clusterId),
-    queryFn: () => client.synonymSets().retrieve(),
+    queryFn: () => retrieveSynonymSets(client),
   });
 
   const rows = useMemo<SynonymRow[]>(

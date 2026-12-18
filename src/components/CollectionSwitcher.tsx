@@ -1,4 +1,5 @@
 import { collectionQueryKeys } from '@/constants';
+import { retrieveCollections } from '@/utils';
 import { useTypesenseClient } from '@/hooks';
 import { designTokens } from '@/theme/themePrimitives';
 import {
@@ -42,7 +43,7 @@ export const CollectionSwitcher = ({
 
   const { data: collections } = useQuery({
     queryKey: collectionQueryKeys.list(clusterId, {}),
-    queryFn: () => client.collections().retrieve(),
+    queryFn: () => retrieveCollections(client),
     staleTime: 1000 * 60,
   });
 

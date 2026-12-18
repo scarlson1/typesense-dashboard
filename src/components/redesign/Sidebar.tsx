@@ -6,7 +6,7 @@ import { collectionQueryKeys } from '@/constants';
 import { usePrevious, useTypesenseClient } from '@/hooks';
 import { useTypesenseVersion } from '@/hooks/useTypesenseVersion';
 import { designTokens } from '@/theme/themePrimitives';
-import { typesenseStore } from '@/utils';
+import { retrieveCollections, typesenseStore } from '@/utils';
 import {
   AddRounded,
   AutoAwesomeRounded,
@@ -195,7 +195,7 @@ export function Sidebar() {
 
   const { data: collections } = useSuspenseQuery({
     queryKey: collectionQueryKeys.all(clusterId),
-    queryFn: () => typesense.collections().retrieve(),
+    queryFn: () => retrieveCollections(typesense),
   });
 
   const getParamCollectionId = useCallback(() => {

@@ -1,6 +1,6 @@
 import { collectionQueryKeys } from '@/constants';
 import { useTypesenseClient } from '@/hooks';
-import { uiStore } from '@/utils';
+import { retrieveCollections, uiStore } from '@/utils';
 import { designTokens } from '@/theme/themePrimitives';
 import {
   ArrowForwardRounded,
@@ -47,7 +47,7 @@ export function MobileCollectionScopeStrip({
 
   const { data: collections } = useQuery({
     queryKey: collectionQueryKeys.list(clusterId, {}),
-    queryFn: () => client.collections().retrieve(),
+    queryFn: () => retrieveCollections(client),
     staleTime: 1000 * 60,
   });
 

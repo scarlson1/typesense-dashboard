@@ -8,6 +8,7 @@ import type { Environment } from '@/types';
 import {
   getCredsKey,
   getTypesenseClient,
+  retrieveCollections,
   typesenseStore,
   type TypesenseCreds,
 } from '@/utils';
@@ -65,7 +66,7 @@ function AuthComponent() {
     mutationFn: (creds: TypesenseCreds) => {
       const client = getTypesenseClient(creds);
 
-      return client.collections().retrieve();
+      return retrieveCollections(client);
     },
     onMutate: () => {
       // use use loading button instead ??
@@ -111,7 +112,7 @@ function AuthComponent() {
       // const client = getTypesenseClient(creds);
       // toast.loading('authenticating...', { id: 'auth' });
       // try {
-      //   await client.collections().retrieve();
+      //   await retrieveCollections(client);
       //   setCredentials(creds);
       //   toast.dismiss();
       //   navigate({ to: search?.redirect || '/', replace: true });
